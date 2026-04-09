@@ -1,0 +1,654 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Orçamento Editorial | Livro Físico</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --navy:#1b3a6b;
+      --gold:#c9a84c;
+      --blue:#2e6da4;
+      --ink:#1f2937;
+      --muted:#6b7280;
+      --line:#e7eaf0;
+      --soft:#f7f8fb;
+      --white:#ffffff;
+      --success:#0f766e;
+      --shadow:0 20px 60px rgba(27,58,107,.10);
+      --radius:24px;
+    }
+
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+    }
+
+    html{
+      scroll-behavior:smooth;
+    }
+
+    body{
+      font-family:'Inter',sans-serif;
+      background:
+        radial-gradient(circle at top left, rgba(201,168,76,.10), transparent 28%),
+        radial-gradient(circle at top right, rgba(46,109,164,.08), transparent 30%),
+        linear-gradient(180deg, #fcfcfe 0%, #f5f7fb 100%);
+      color:var(--ink);
+      line-height:1.65;
+    }
+
+    .container{
+      width:min(1120px, calc(100% - 40px));
+      margin:0 auto;
+    }
+
+    .hero{
+      padding:72px 0 36px;
+    }
+
+    .hero-card{
+      background:rgba(255,255,255,.82);
+      backdrop-filter: blur(12px);
+      border:1px solid rgba(255,255,255,.7);
+      box-shadow:var(--shadow);
+      border-radius:32px;
+      overflow:hidden;
+      position:relative;
+    }
+
+    .hero-card::before{
+      content:"";
+      position:absolute;
+      inset:0;
+      background:linear-gradient(135deg, rgba(27,58,107,.96) 0%, rgba(27,58,107,.88) 54%, rgba(46,109,164,.78) 100%);
+      z-index:0;
+    }
+
+    .hero-grid{
+      position:relative;
+      z-index:1;
+      display:grid;
+      grid-template-columns: 1.3fr .8fr;
+      gap:32px;
+      padding:56px;
+      color:#fff;
+    }
+
+    .eyebrow{
+      display:inline-flex;
+      align-items:center;
+      gap:10px;
+      padding:8px 14px;
+      border:1px solid rgba(255,255,255,.18);
+      background:rgba(255,255,255,.10);
+      border-radius:999px;
+      font-size:13px;
+      letter-spacing:.08em;
+      text-transform:uppercase;
+      margin-bottom:22px;
+    }
+
+    h1,h2,h3{
+      font-family:'Playfair Display',serif;
+      line-height:1.1;
+      letter-spacing:-.02em;
+    }
+
+    h1{
+      font-size:clamp(2.2rem, 5vw, 4.2rem);
+      margin-bottom:18px;
+    }
+
+    .hero p{
+      font-size:1.06rem;
+      color:rgba(255,255,255,.88);
+      max-width:720px;
+    }
+
+    .hero-meta{
+      display:flex;
+      flex-wrap:wrap;
+      gap:14px;
+      margin-top:26px;
+    }
+
+    .meta-pill{
+      padding:12px 16px;
+      background:rgba(255,255,255,.10);
+      border:1px solid rgba(255,255,255,.15);
+      border-radius:16px;
+      font-size:.95rem;
+      color:#fff;
+    }
+
+    .price-card{
+      background:rgba(255,255,255,.12);
+      border:1px solid rgba(255,255,255,.16);
+      border-radius:28px;
+      padding:28px;
+      align-self:center;
+      box-shadow:inset 0 1px 0 rgba(255,255,255,.1);
+    }
+
+    .price-label{
+      color:rgba(255,255,255,.72);
+      font-size:.92rem;
+      margin-bottom:10px;
+    }
+
+    .price{
+      font-size:3.3rem;
+      font-weight:700;
+      line-height:1;
+      margin-bottom:10px;
+    }
+
+    .price-sub{
+      color:rgba(255,255,255,.82);
+      margin-bottom:20px;
+    }
+
+    .split{
+      display:grid;
+      gap:12px;
+      margin-top:20px;
+    }
+
+    .split-item{
+      display:flex;
+      justify-content:space-between;
+      gap:12px;
+      padding:12px 14px;
+      border-radius:14px;
+      background:rgba(255,255,255,.08);
+      font-size:.96rem;
+    }
+
+    .btn{
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      gap:10px;
+      text-decoration:none;
+      border:none;
+      cursor:pointer;
+      border-radius:14px;
+      padding:14px 18px;
+      font-weight:600;
+      transition:.25s ease;
+    }
+
+    .btn-primary{
+      background:linear-gradient(135deg, #e0bd62 0%, var(--gold) 100%);
+      color:#18263f;
+      box-shadow:0 14px 32px rgba(201,168,76,.28);
+      margin-top:20px;
+      width:100%;
+    }
+
+    .btn-primary:hover{
+      transform:translateY(-2px);
+      filter:brightness(1.02);
+    }
+
+    .section{
+      padding:28px 0;
+    }
+
+    .grid-2{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:24px;
+    }
+
+    .card{
+      background:rgba(255,255,255,.88);
+      border:1px solid var(--line);
+      border-radius:var(--radius);
+      padding:28px;
+      box-shadow:0 12px 34px rgba(15,23,42,.05);
+    }
+
+    .card h2{
+      font-size:2rem;
+      color:var(--navy);
+      margin-bottom:12px;
+    }
+
+    .card h3{
+      font-size:1.35rem;
+      color:var(--navy);
+      margin-bottom:10px;
+    }
+
+    .lead{
+      color:var(--muted);
+      margin-bottom:16px;
+    }
+
+    ul.clean{
+      list-style:none;
+      display:grid;
+      gap:12px;
+      margin-top:18px;
+    }
+
+    ul.clean li{
+      display:flex;
+      gap:12px;
+      align-items:flex-start;
+      color:#334155;
+    }
+
+    .check{
+      width:24px;
+      height:24px;
+      min-width:24px;
+      border-radius:50%;
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      background:rgba(46,109,164,.10);
+      color:var(--blue);
+      font-weight:700;
+      margin-top:2px;
+    }
+
+    .deliverables{
+      display:grid;
+      grid-template-columns:repeat(3,1fr);
+      gap:20px;
+      margin-top:18px;
+    }
+
+    .mini-card{
+      background:linear-gradient(180deg, #ffffff 0%, #f9fbff 100%);
+      border:1px solid var(--line);
+      border-radius:22px;
+      padding:24px;
+      box-shadow:0 8px 24px rgba(15,23,42,.04);
+    }
+
+    .mini-card h3{
+      margin-bottom:12px;
+      font-size:1.25rem;
+    }
+
+    .mini-card p{
+      color:var(--muted);
+      font-size:.98rem;
+    }
+
+    .highlight{
+      border-left:4px solid var(--gold);
+      padding:18px 18px 18px 20px;
+      background:linear-gradient(90deg, rgba(201,168,76,.10), rgba(201,168,76,.04));
+      border-radius:0 18px 18px 0;
+      color:#3b4252;
+      margin-top:18px;
+    }
+
+    .timeline{
+      display:grid;
+      gap:16px;
+      margin-top:18px;
+    }
+
+    .timeline-item{
+      display:grid;
+      grid-template-columns:72px 1fr;
+      gap:18px;
+      align-items:start;
+      padding:18px;
+      background:#fff;
+      border:1px solid var(--line);
+      border-radius:20px;
+    }
+
+    .day{
+      background:linear-gradient(135deg, var(--navy), var(--blue));
+      color:#fff;
+      border-radius:16px;
+      padding:14px 10px;
+      text-align:center;
+      font-weight:700;
+      line-height:1.2;
+      font-size:.95rem;
+    }
+
+    .timeline-item p{
+      color:var(--muted);
+    }
+
+    .terms{
+      display:grid;
+      grid-template-columns:repeat(2,1fr);
+      gap:20px;
+      margin-top:18px;
+    }
+
+    .term-box{
+      border:1px solid var(--line);
+      background:#fff;
+      border-radius:22px;
+      padding:24px;
+    }
+
+    .term-box strong{
+      color:var(--navy);
+      display:block;
+      margin-bottom:8px;
+      font-size:1.05rem;
+    }
+
+    .cta{
+      padding:28px 0 72px;
+    }
+
+    .cta-box{
+      background:linear-gradient(135deg, #fff 0%, #f8fbff 100%);
+      border:1px solid var(--line);
+      border-radius:30px;
+      padding:34px;
+      box-shadow:var(--shadow);
+      text-align:center;
+    }
+
+    .cta-box h2{
+      color:var(--navy);
+      margin-bottom:12px;
+      font-size:2.2rem;
+    }
+
+    .cta-box p{
+      color:var(--muted);
+      max-width:760px;
+      margin:0 auto 24px;
+    }
+
+    .cta-actions{
+      display:flex;
+      justify-content:center;
+      flex-wrap:wrap;
+      gap:14px;
+    }
+
+    .btn-outline{
+      background:#fff;
+      color:var(--navy);
+      border:1px solid var(--line);
+    }
+
+    .btn-outline:hover{
+      transform:translateY(-2px);
+    }
+
+    .footer{
+      padding:0 0 40px;
+      text-align:center;
+      color:#6b7280;
+      font-size:.94rem;
+    }
+
+    @media (max-width: 980px){
+      .hero-grid,
+      .grid-2,
+      .deliverables,
+      .terms{
+        grid-template-columns:1fr;
+      }
+
+      .hero-grid{
+        padding:34px 24px;
+      }
+
+      .price{
+        font-size:2.8rem;
+      }
+    }
+
+    @media (max-width: 640px){
+      .container{
+        width:min(100% - 24px, 1120px);
+      }
+
+      .hero{
+        padding-top:28px;
+      }
+
+      .card,
+      .mini-card,
+      .term-box,
+      .cta-box{
+        padding:22px;
+      }
+
+      .timeline-item{
+        grid-template-columns:1fr;
+      }
+
+      h1{
+        font-size:2.3rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <section class="hero">
+      <div class="container">
+        <div class="hero-card">
+          <div class="hero-grid">
+            <div>
+              <div class="eyebrow">Proposta editorial personalizada</div>
+              <h1>Orçamento para desenvolvimento do seu livro físico</h1>
+              <p>
+                Proposta para criação do projeto editorial completo do livro <strong>“Guia Completo de Impostos para Imigrantes nos EUA”</strong>, com entrega final pronta para gráfica, em padrão profissional e sem necessidade de ajustes adicionais antes da impressão.
+              </p>
+
+              <div class="hero-meta">
+                <div class="meta-pill">Formato A5</div>
+                <div class="meta-pill">67 páginas de conteúdo</div>
+                <div class="meta-pill">Entrega em 7 dias</div>
+                <div class="meta-pill">Pronto para gráfica</div>
+              </div>
+            </div>
+
+            <aside class="price-card">
+              <div class="price-label">Investimento total</div>
+              <div class="price">US$ 650</div>
+              <div class="price-sub">Projeto editorial completo, com capa, miolo e fechamento final para impressão</div>
+
+              <div class="split">
+                <div class="split-item">
+                  <span>Para iniciar</span>
+                  <strong>US$ 325</strong>
+                </div>
+                <div class="split-item">
+                  <span>Na entrega final</span>
+                  <strong>US$ 325</strong>
+                </div>
+              </div>
+
+              <a class="btn btn-primary" href="https://wa.me/SEUNUMEROAQUI" target="_blank" rel="noopener noreferrer">
+                Aprovar proposta
+              </a>
+            </aside>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container grid-2">
+        <div class="card">
+          <h2>O que será feito</h2>
+          <p class="lead">
+            O projeto será desenvolvido com base no material já aprovado e no escopo editorial definido para o livro físico, incluindo capa completa, miolo diagramado e preparação técnica final para impressão profissional.
+          </p>
+
+          <ul class="clean">
+            <li><span class="check">✓</span><span>Criação da <strong>capa completa</strong>, incluindo frente, lombada e contracapa.</span></li>
+            <li><span class="check">✓</span><span>Diagramação do <strong>miolo completo</strong> com o conteúdo integral do material.</span></li>
+            <li><span class="check">✓</span><span>Aplicação de linguagem visual editorial com estilo profissional, claro e elegante.</span></li>
+            <li><span class="check">✓</span><span>Organização visual de capítulos, títulos, tabelas, checklists e elementos de apoio.</span></li>
+            <li><span class="check">✓</span><span>Preparação técnica dos arquivos em padrão <strong>print-ready</strong> para gráfica.</span></li>
+          </ul>
+
+          <div class="highlight">
+            Este projeto tem como objetivo entregar um livro físico com apresentação profissional, alto valor percebido e arquivo final pronto para impressão, sem necessidade de retrabalho antes do envio à gráfica.
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>O que você irá receber</h2>
+          <p class="lead">
+            Ao final do projeto, você receberá os arquivos finais organizados para encaminhar diretamente à gráfica e realizar a impressão do livro.
+          </p>
+
+          <ul class="clean">
+            <li><span class="check">✓</span><span><strong>Arquivo da capa completa</strong> em formato final para impressão.</span></li>
+            <li><span class="check">✓</span><span><strong>Arquivo do miolo completo</strong> diagramado e pronto para gráfica.</span></li>
+            <li><span class="check">✓</span><span>Arquivos exportados com especificações profissionais de impressão.</span></li>
+            <li><span class="check">✓</span><span>Material final entregue de forma organizada para facilitar o envio à gráfica.</span></li>
+            <li><span class="check">✓</span><span>Projeto finalizado para que você possa apenas levar para imprimir.</span></li>
+          </ul>
+
+          <div class="highlight">
+            A proposta contempla a entrega do projeto final pronto. Não inclui impressão, custos gráficos ou alterações extras fora do escopo já alinhado.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="card">
+          <h2>Entregáveis do projeto</h2>
+          <p class="lead">
+            O escopo editorial definido para este livro físico inclui dois entregáveis principais e um fechamento técnico final.
+          </p>
+
+          <div class="deliverables">
+            <div class="mini-card">
+              <h3>Capa completa</h3>
+              <p>
+                Desenvolvimento da frente, lombada e contracapa em um arquivo preparado para uso gráfico, com apresentação editorial profissional.
+              </p>
+            </div>
+
+            <div class="mini-card">
+              <h3>Miolo diagramado</h3>
+              <p>
+                Diagramação completa do conteúdo do livro, respeitando a estrutura já definida, com hierarquia visual, leitura clara e acabamento editorial.
+              </p>
+            </div>
+
+            <div class="mini-card">
+              <h3>Fechamento final</h3>
+              <p>
+                Exportação dos arquivos finais prontos para gráfica, em padrão profissional, para que o material possa seguir diretamente para impressão.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container grid-2">
+        <div class="card">
+          <h2>Prazo de entrega</h2>
+          <p class="lead">
+            O prazo total para conclusão e entrega do projeto é de <strong>7 dias corridos</strong>, contados a partir da confirmação do início e do pagamento da entrada.
+          </p>
+
+          <div class="timeline">
+            <div class="timeline-item">
+              <div class="day">Dia 1</div>
+              <div>
+                <h3>Início do projeto</h3>
+                <p>Confirmação da proposta, pagamento da entrada e organização da produção editorial.</p>
+              </div>
+            </div>
+
+            <div class="timeline-item">
+              <div class="day">Dias 2–5</div>
+              <div>
+                <h3>Desenvolvimento</h3>
+                <p>Execução da capa, diagramação do miolo e preparação técnica dos arquivos finais.</p>
+              </div>
+            </div>
+
+            <div class="timeline-item">
+              <div class="day">Dias 6–7</div>
+              <div>
+                <h3>Finalização</h3>
+                <p>Fechamento do projeto, revisão técnica final e entrega dos arquivos prontos para gráfica.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>Condições comerciais</h2>
+          <p class="lead">
+            A proposta foi estruturada de forma simples, objetiva e transparente para facilitar a aprovação e o início imediato do projeto.
+          </p>
+
+          <div class="terms">
+            <div class="term-box">
+              <strong>Valor total</strong>
+              US$ 650 pelo projeto editorial completo.
+            </div>
+
+            <div class="term-box">
+              <strong>Forma de pagamento</strong>
+              50% no início para reserva e início da produção, 50% na entrega final.
+            </div>
+
+            <div class="term-box">
+              <strong>Entrada</strong>
+              US$ 325 para início imediato do projeto.
+            </div>
+
+            <div class="term-box">
+              <strong>Saldo final</strong>
+              US$ 325 na entrega dos arquivos finais prontos para gráfica.
+            </div>
+          </div>
+
+          <div class="highlight">
+            Após a confirmação do pagamento inicial, o projeto entra em produção com prazo estimado de 7 dias para entrega final.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta">
+      <div class="container">
+        <div class="cta-box">
+          <h2>Pronta para dar andamento?</h2>
+          <p>
+            Assim que a proposta for aprovada e a entrada for enviada, o desenvolvimento do seu livro físico começa imediatamente, com entrega final pronta para você levar à gráfica e imprimir.
+          </p>
+
+          <div class="cta-actions">
+            <a class="btn btn-primary" href="https://wa.me/SEUNUMEROAQUI" target="_blank" rel="noopener noreferrer">Aprovar e iniciar</a>
+            <a class="btn btn-outline" href="mailto:seuemail@exemplo.com">Responder por e-mail</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer container">
+    Proposta editorial personalizada • Desenvolvimento de livro físico • Entrega profissional pronta para gráfica
+  </footer>
+</body>
+</html>
